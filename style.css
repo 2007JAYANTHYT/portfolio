@@ -1,0 +1,339 @@
+/* =========================================
+   CLEAN, AESTHETIC VANILLA VIBE
+   ========================================= */
+   :root {
+    --bg-dark: #000000;
+    --text-main: #f8fafc;
+    --text-muted: #94a3b8;
+    
+    --color-cyan: #00f0ff;
+    --color-orange: #ffaa00;
+    --color-purple: #b250ff;
+    --color-blue: #3b82f6;
+    --color-teal: #14b8a6;
+    --color-gold: #f59e0b;
+    --color-indigo: #6366f1;
+
+    --font-sans: 'Outfit', sans-serif;
+    --font-mono: 'JetBrains Mono', monospace;
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+html {
+    scroll-behavior: smooth;
+}
+
+body {
+    background-color: var(--bg-dark);
+    color: var(--text-main);
+    font-family: var(--font-sans);
+    line-height: 1.6;
+    overflow-x: hidden;
+    -webkit-font-smoothing: antialiased;
+}
+
+/* =========================================
+   3D VANTA BACKGROUND
+   ========================================= */
+#vanta-bg {
+    position: fixed;
+    top: 0; left: 0;
+    width: 100vw; height: 100vh;
+    z-index: -1;
+    pointer-events: auto; /* Let the canvas interact with mouse */
+}
+
+/* =========================================
+   TYPOGRAPHY & UTILS
+   ========================================= */
+.text-center { text-align: center; }
+.text-cyan { color: var(--color-cyan) !important; }
+.text-orange { color: var(--color-orange) !important; }
+.text-purple { color: var(--color-purple) !important; }
+.text-blue { color: var(--color-blue) !important; }
+.text-teal { color: var(--color-teal) !important; }
+.text-gold { color: var(--color-gold) !important; }
+.text-indigo { color: var(--color-indigo) !important; }
+
+/* =========================================
+   LAYOUT
+   ========================================= */
+.content-wrapper {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 0 5%;
+    position: relative;
+    z-index: 1; /* Above Vanta */
+    pointer-events: none; /* Let clicks pass to background if touching empty space */
+}
+
+/* Allow clicking on actual content blocks */
+.top-nav, .hero-actions, .glass-card, .footer {
+    pointer-events: auto;
+}
+
+/* =========================================
+   NAVBAR
+   ========================================= */
+.top-nav {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 1.2rem 2.5rem;
+    margin-top: 2rem;
+    border-radius: 100px;
+}
+.brand {
+    font-weight: 800;
+    font-size: 1.5rem;
+    letter-spacing: -0.5px;
+}
+.brand span { color: var(--color-cyan); }
+
+.contact-btn {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    background: #fff;
+    color: #000;
+    padding: 0.6rem 1.5rem;
+    border-radius: 100px;
+    text-decoration: none;
+    font-weight: 600;
+    font-size: 0.95rem;
+    transition: transform 0.3s, background 0.3s;
+}
+.contact-btn:hover {
+    transform: scale(1.05);
+    background: var(--color-cyan);
+}
+
+/* =========================================
+   HERO
+   ========================================= */
+.hero {
+    padding: 15vh 0 10vh 0;
+    max-width: 800px;
+    margin: 0 auto;
+}
+
+.hero-title {
+    font-size: clamp(3.5rem, 8vw, 5rem);
+    font-weight: 800;
+    line-height: 1.1;
+    letter-spacing: -1.5px;
+    margin-bottom: 1.5rem;
+}
+
+.hero-subtitle {
+    font-size: 1.2rem;
+    color: var(--text-muted);
+    font-weight: 400;
+    margin-bottom: 3rem;
+}
+
+.hero-actions {
+    display: flex;
+    justify-content: center;
+    gap: 1.5rem;
+}
+
+.btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    padding: 0.8rem 2rem;
+    border-radius: 100px;
+    font-weight: 600;
+    text-decoration: none;
+    transition: all 0.3s ease;
+    font-size: 1rem;
+    cursor: pointer;
+    border: none;
+}
+
+.primary-btn {
+    background: var(--color-cyan);
+    color: #000;
+    box-shadow: 0 0 20px rgba(0, 240, 255, 0.4);
+}
+.primary-btn:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 0 30px rgba(0, 240, 255, 0.6);
+}
+
+.secondary-btn {
+    background: rgba(255, 255, 255, 0.05);
+    color: #fff;
+    border: 1px solid rgba(255, 255, 255, 0.2);
+}
+.secondary-btn:hover {
+    background: rgba(255, 255, 255, 0.1);
+}
+
+/* =========================================
+   GLASS CARD STYLING (The Core Aesthetic)
+   ========================================= */
+.glass, .glass-card {
+    background: rgba(10, 15, 20, 0.5); /* Deep translucent black */
+    backdrop-filter: blur(16px);
+    -webkit-backdrop-filter: blur(16px);
+    border: 1px solid rgba(255, 255, 255, 0.08);
+    border-top: 1px solid rgba(255, 255, 255, 0.15); /* Top shine */
+    border-left: 1px solid rgba(255, 255, 255, 0.15); /* Left shine */
+    box-shadow: 0 10px 40px rgba(0, 0, 0, 0.5);
+}
+
+.section {
+    padding: 6rem 0;
+}
+
+.section-title {
+    text-align: center;
+    font-size: 2.2rem;
+    font-weight: 700;
+    margin-bottom: 3rem;
+    letter-spacing: -1px;
+}
+
+.grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+    gap: 2rem;
+}
+
+/* Project Cards */
+.project-card {
+    padding: 2.5rem;
+    border-radius: 20px;
+    display: flex;
+    flex-direction: column;
+    transition: transform 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275), border-color 0.4s;
+}
+.project-card:hover {
+    transform: translateY(-8px);
+    border-color: rgba(255, 255, 255, 0.3);
+}
+
+.card-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 2rem;
+}
+
+.project-icon { font-size: 2.5rem; }
+
+.mono-tag {
+    font-family: var(--font-mono);
+    font-size: 0.7rem;
+    letter-spacing: 1px;
+    background: rgba(255, 255, 255, 0.1);
+    padding: 4px 10px;
+    border-radius: 4px;
+}
+
+.project-card h3 {
+    font-size: 1.5rem;
+    font-weight: 600;
+    margin-bottom: 1rem;
+}
+
+.project-card p {
+    color: var(--text-muted);
+    font-weight: 300;
+    font-size: 0.95rem;
+    margin-bottom: 2rem;
+    flex-grow: 1;
+}
+
+.glass-link {
+    color: #fff;
+    text-decoration: none;
+    font-weight: 500;
+    font-size: 0.95rem;
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    transition: gap 0.3s, color 0.3s;
+}
+.glass-link:hover {
+    gap: 12px;
+    color: var(--color-cyan);
+}
+
+/* Certifications */
+.cert-card {
+    padding: 2rem;
+    border-radius: 20px;
+    display: flex;
+    align-items: center;
+    gap: 1.5rem;
+    transition: transform 0.3s, background 0.3s;
+}
+.cert-card:hover {
+    transform: translateY(-5px);
+    background: rgba(255, 255, 255, 0.05);
+}
+
+.cert-icon { font-size: 2.5rem; }
+
+.cert-text h4 { font-size: 1.1rem; font-weight: 600; margin-bottom: 4px; }
+.cert-text p { font-size: 0.85rem; color: var(--text-muted); margin-bottom: 10px; }
+.cert-text a {
+    font-family: var(--font-mono); font-size: 0.75rem; text-decoration: none;
+    color: var(--text-main); border: 1px solid rgba(255,255,255,0.2); border-radius: 100px;
+    padding: 4px 12px; display: inline-block; transition: all 0.3s;
+}
+.cert-text a:hover { background: #fff; color: #000; }
+
+/* Contact */
+.contact-container {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 4rem;
+    padding: 4rem;
+    border-radius: 30px;
+}
+
+.contact-info h2 { font-size: 2.5rem; margin-bottom: 1rem; letter-spacing: -1px; }
+.contact-info p { color: var(--text-muted); font-size: 1.1rem; margin-bottom: 2rem; }
+
+.social-links { display: flex; gap: 1rem; }
+.social-btn {
+    width: 50px; height: 50px;
+    border-radius: 50%;
+    background: rgba(255,255,255,0.05); border: 1px solid rgba(255,255,255,0.1);
+    display: flex; justify-content: center; align-items: center;
+    color: #fff; font-size: 1.5rem; text-decoration: none;
+    transition: all 0.3s;
+}
+.social-btn:hover { background: #fff; color: #000; transform: translateY(-3px); }
+
+.wa-form { display: flex; flex-direction: column; gap: 1.5rem; }
+.form-group label { display: block; font-family: var(--font-mono); font-size: 0.8rem; margin-bottom: 8px; color: var(--text-muted); }
+.wa-form input, .wa-form textarea {
+    width: 100%;
+    background: rgba(0,0,0,0.4);
+    border: 1px solid rgba(255,255,255,0.1);
+    padding: 1rem; border-radius: 12px; color: #fff;
+    font-family: var(--font-sans); outline: none; transition: border-color 0.3s;
+}
+.wa-form input:focus, .wa-form textarea:focus { border-color: var(--color-cyan); }
+.submit-btn { width: 100%; justify-content: center; font-size: 1.1rem; }
+
+.footer { text-align: center; padding: 3rem 0; color: var(--text-muted); font-size: 0.9rem; }
+
+/* =========================================
+   RESPONSIVE
+   ========================================= */
+@media (max-width: 900px) {
+    .contact-container { grid-template-columns: 1fr; padding: 2.5rem; gap: 2rem; }
+    .hero-title { font-size: 3rem; }
+    .hero { padding: 10vh 0; }
+}
